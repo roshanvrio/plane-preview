@@ -40,25 +40,25 @@ This copies `.env.example` → `.env` at the root and inside `apps/web`, `apps/a
 
 ## 5. Point the env files at your EC2 address
 
-Every service ships pointed at `localhost`. Replace `localhost` with your EC2 public IP or domain (call it `PLANE_HOST` below) in:
+Every service ships pointed at `localhost`. Your EC2 public IP is `3.88.8.101` — replace `localhost` with it in:
 
 **`apps/api/.env`**
 ```
-CORS_ALLOWED_ORIGINS="http://PLANE_HOST,http://PLANE_HOST:3001,http://PLANE_HOST:3002"
-WEB_URL="http://PLANE_HOST"
-ADMIN_BASE_URL="http://PLANE_HOST"
-SPACE_BASE_URL="http://PLANE_HOST"
-APP_BASE_URL="http://PLANE_HOST"
-LIVE_BASE_URL="http://PLANE_HOST"
+CORS_ALLOWED_ORIGINS="http://3.88.8.101,http://3.88.8.101:3001,http://3.88.8.101:3002"
+WEB_URL="http://3.88.8.101"
+ADMIN_BASE_URL="http://3.88.8.101"
+SPACE_BASE_URL="http://3.88.8.101"
+APP_BASE_URL="http://3.88.8.101"
+LIVE_BASE_URL="http://3.88.8.101"
 ```
 
 **`apps/web/.env`**
 ```
-VITE_API_BASE_URL="http://PLANE_HOST"
-VITE_WEB_BASE_URL="http://PLANE_HOST"
-VITE_ADMIN_BASE_URL="http://PLANE_HOST"
-VITE_SPACE_BASE_URL="http://PLANE_HOST"
-VITE_LIVE_BASE_URL="http://PLANE_HOST"
+VITE_API_BASE_URL="http://3.88.8.101"
+VITE_WEB_BASE_URL="http://3.88.8.101"
+VITE_ADMIN_BASE_URL="http://3.88.8.101"
+VITE_SPACE_BASE_URL="http://3.88.8.101"
+VITE_LIVE_BASE_URL="http://3.88.8.101"
 ```
 
 **Root `.env`** — also change the default passwords before going live:
@@ -91,7 +91,7 @@ docker compose -f docker-compose.yml logs -f
 docker compose -f docker-compose.yml ps
 ```
 
-All containers should show `Up`/`running`, except `plane-migrator` which runs once and exits (expected). Then visit `http://PLANE_HOST` in a browser — you should hit the Plane setup/login screen.
+All containers should show `Up`/`running`, except `plane-migrator` which runs once and exits (expected). Then visit `http://3.88.8.101` in a browser — you should hit the Plane setup/login screen.
 
 ## 8. (Recommended) Put a domain in front with HTTPS
 
