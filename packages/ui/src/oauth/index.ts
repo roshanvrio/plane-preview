@@ -4,4 +4,5 @@
  * See the LICENSE file for details.
  */
 
+export * from "./oauth-button";
 export * from "./oauth-options";
